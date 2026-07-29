@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cellular Automata Reachability Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div class="background-grid"></div>
+  <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
+
+  <main class="app-shell">
+    <header class="hero glass">
+      <div>
+        <p class="eyebrow">CELLULAR AUTOMATA </p>
+        <h1>Reachability Tree Explorer</h1>
+        <p class="subtitle">Interactive platform for Cellular Automata visualization, reachability trees, RMT analysis, state transition diagrams, and cycle signatures.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="themeBtn" class="icon-btn" title="Toggle theme">☾</button>
+        <div class="hero-badge"><span></span> Explore • Analyze • Discover</div>
+      </div>
+    </header>
+
+    <section class="control-panel glass">
+      <div class="field-group small-field"><label for="cellCount">Number of cells, n</label><input id="cellCount" type="number" min="2" max="8" value="4" /></div>
+      <div class="field-group rules-field"><label for="rulesInput">Rules</label><input id="rulesInput" type="text" value="12, 195, 86, 5" placeholder="Example: 12, 195, 86, 5" /></div>
+      <button id="generateBtn" class="primary-btn">Generate</button>
+      <button id="playBtn" class="secondary-btn">▶ Animate</button>
+      <button id="resetViewBtn" class="secondary-btn">Reset view</button>
+      <button id="compareBtn" class="secondary-btn">Compare Rules</button>
+      <button id="exportMenuBtn" class="secondary-btn">Export ▾</button>
+      <div id="exportMenu" class="export-menu">
+        <button id="pngBtn">PNG</button><button id="jpegBtn">JPEG</button><button id="svgBtn">SVG</button><button id="pdfBtn">Print / PDF</button>
+      </div>
+    </section>
+
+    <section id="exportArea" class="workspace glass">
+      <div class="workspace-header">
+        <div><p id="caTitle" class="ca-title">CA&lt; 12 195 86 5 &gt;</p><p id="statusText" class="status-text">Ready to generate.</p></div>
+      </div>
+
+      <div class="research-info">
+        <strong>Research Information</strong>
+        <span>Rules: <b id="researchRules">—</b></span>
+        <span>Cells: <b id="researchCells">—</b></span>
+        <span>Generated: <b id="researchGenerated">—</b></span>
+        <span>Reversible: <b id="researchReversible">—</b></span>
+        <span>Cycle signature: <b id="researchSignature">—</b></span>
+        <span>States: <b id="researchStates">—</b></span>
+      </div>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span>States</span><strong id="statesMetric">—</strong><small>Global configurations</small></article>
+        <article class="stat-card"><span>Tree nodes</span><strong id="nodesMetric">—</strong><small>Visible and null nodes</small></article>
+        <article class="stat-card"><span>Self-loops</span><strong id="selfMetric">—</strong><small>Eligible self-replicating RMTs</small></article>
+        <article class="stat-card"><span>Forward links</span><strong id="forwardMetric">—</strong><small>Links to higher index</small></article>
+        <article class="stat-card"><span>Backward links</span><strong id="backwardMetric">—</strong><small>Links to lower index</small></article>
+        <article class="stat-card emphasis"><span>Cycle signature</span><strong id="signatureMetric">—</strong><small id="reversibleMetric">Reversibility —</small></article>
+      </section>
+
+      <div class="tool-strip">
+        <div class="search-wrap"><input id="nodeSearch" type="text" placeholder="Search node, e.g. E3.12"/><button id="searchBtn">Find</button></div>
+        <div class="level-control"><label for="levelSlider">Visible level</label><input id="levelSlider" type="range" min="0" max="4" value="4"><output id="levelOutput">0–4</output></div>
+        <div class="zoom-controls"><button id="zoomOutBtn">−</button><span id="zoomValue">100%</span><button id="zoomInBtn">+</button></div>
+      </div>
+
+      <div class="content-grid">
+        <div class="tree-card inner-card">
+          <div class="card-title-row"><div><h2>Interactive Reachability Tree</h2><span>Drag to pan · wheel to zoom · hover nodes for details</span></div><span id="treeHint">All levels visible</span></div>
+          <div id="treeViewport" class="tree-viewport">
+            <div class="tree-legend" aria-label="Link color filter">
+              <span class="legend-title">Hover to filter</span>
+              <span class="legend-filter" data-rmt="0" tabindex="0"><i class="dot blue"></i>0</span>
+              <span class="legend-filter" data-rmt="1" tabindex="0"><i class="dot orange"></i>1</span>
+              <span class="legend-filter" data-rmt="2" tabindex="0"><i class="dot green"></i>2</span>
+              <span class="legend-filter" data-rmt="3" tabindex="0"><i class="dot purple"></i>3</span>
+              <span><i class="line black"></i>Base tree</span>
+              <span><i class="ring"></i>Self-loop</span>
+            </div>
+            <svg id="treeSvg" xmlns="http://www.w3.org/2000/svg"><g id="treeScene"></g></svg>
+          </div>
+        </div>
+
+        <aside class="analysis-card inner-card">
+          <div class="tabs"><button class="tab active" data-tab="analysisPanel">Analysis</button><button class="tab" data-tab="stdPanel">STD Graph</button><button class="tab" data-tab="helpPanel">Node details</button></div>
+          <section id="analysisPanel" class="tab-panel active"><pre id="analysisOutput">Enter the rules and press Generate.</pre></section>
+          <section id="stdPanel" class="tab-panel"><svg id="stdSvg" viewBox="0 0 600 520"></svg></section>
+          <section id="helpPanel" class="tab-panel"><div id="nodeDetails" class="node-details"><p>Hover or click a node to inspect it.</p></div></section>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="compareModal" class="modal-overlay" aria-hidden="true">
+    <section class="compare-dialog glass" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+      <div class="compare-head"><h2 id="compareTitle">Compare Rule Sets</h2><button id="closeCompareBtn" type="button">✕</button></div>
+      <div class="compare-fields">
+        <div class="field-group"><label for="compareRulesA">Rule Set A</label><input id="compareRulesA" type="text" value="12, 195, 86, 5"></div>
+        <div class="field-group"><label for="compareRulesB">Rule Set B</label><input id="compareRulesB" type="text" placeholder="Example: 6, 51, 86, 80"></div>
+      </div>
+      <button id="runCompareBtn" class="primary-btn" type="button">Compare</button>
+      <div id="comparisonResult" class="comparison-result">Enter two rule sets and press Compare.</div>
+    </section>
+  </div>
+  <div id="tooltip" class="tooltip"></div><div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
