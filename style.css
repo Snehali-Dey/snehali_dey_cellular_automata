@@ -205,18 +205,87 @@ html[data-theme="light"] .edge-label{fill:#805400;stroke:rgba(255,255,255,.96)}
 }
 
 /* ===========================
-   Stable Export Position
-   Keeps Export on the right on desktop/laptop browsers.
-   Mobile layout remains unchanged.
+   Stable Desktop Control Layout
+   Keeps the control buttons in a consistent layout across browsers.
    =========================== */
 @media (min-width: 769px) {
+  .control-panel {
+    grid-template-columns:
+      145px
+      minmax(260px, 1fr)
+      auto
+      auto
+      auto
+      auto
+      auto;
+    grid-template-areas:
+      "cells rules generate animate reset fullscreen compare"
+      ".     .     .        .       .     .          export";
+  }
+
+  .small-field {
+    grid-area: cells;
+  }
+
+  .rules-field {
+    grid-area: rules;
+  }
+
+  #generateBtn {
+    grid-area: generate;
+  }
+
+  #playBtn {
+    grid-area: animate;
+  }
+
+  #resetViewBtn {
+    grid-area: reset;
+  }
+
+  #fullscreenBtn {
+    grid-area: fullscreen;
+  }
+
+  #compareBtn {
+    grid-area: compare;
+  }
+
   #exportMenuBtn {
+    grid-area: export;
     justify-self: end;
   }
 
   .export-menu {
     right: 18px;
     left: auto;
+  }
+}
+
+/* Medium laptop / browser widths */
+@media (min-width: 769px) and (max-width: 1450px) {
+  .control-panel {
+    grid-template-columns:
+      130px
+      minmax(220px, 1fr)
+      auto
+      auto
+      auto;
+    grid-template-areas:
+      "cells rules generate animate reset"
+      ".     fullscreen compare export export";
+  }
+
+  #fullscreenBtn {
+    justify-self: start;
+  }
+
+  #compareBtn {
+    justify-self: start;
+  }
+
+  #exportMenuBtn {
+    justify-self: end;
   }
 }
 
