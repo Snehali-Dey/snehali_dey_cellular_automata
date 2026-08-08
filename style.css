@@ -203,3 +203,20 @@ html[data-theme="light"] .edge-label{fill:#805400;stroke:rgba(255,255,255,.96)}
     overflow-wrap: anywhere;
   }
 }
+
+/* ===========================
+   Stable Export Position
+   Keeps Export on the right on desktop/laptop browsers.
+   Mobile layout remains unchanged.
+   =========================== */
+@media (min-width: 769px) {
+  #exportMenuBtn {
+    justify-self: end;
+  }
+
+  .export-menu {
+    right: 18px;
+    left: auto;
+  }
+}
+
