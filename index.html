@@ -32,8 +32,6 @@
       <div class="field-group rules-field"><label for="rulesInput">Rules</label><input id="rulesInput" type="text" value="12, 195, 86, 5" placeholder="Example: 12, 195, 86, 5" /></div>
       <button id="generateBtn" class="primary-btn">Generate</button>
       <button id="playBtn" class="secondary-btn">▶ Animate</button>
-      <button id="resetViewBtn" class="secondary-btn">Reset view</button>
-      <button id="fullscreenBtn" class="secondary-btn">⛶ Fullscreen</button>
       <button id="compareBtn" class="secondary-btn">Compare Rules</button>
       <button id="exportMenuBtn" class="secondary-btn">Export ▾</button>
       <div id="exportMenu" class="export-menu">
@@ -73,7 +71,7 @@
 
       <div class="content-grid">
         <div class="tree-card inner-card">
-          <div class="card-title-row"><div><h2>Interactive Reachability Tree</h2><span>Drag to pan · wheel to zoom · hover nodes for details</span></div><span id="treeHint">All levels visible</span></div>
+          <div class="card-title-row"><div><h2>Interactive Reachability Tree</h2><span>Drag to pan · wheel to zoom · hover nodes for details</span></div><div class="tree-card-actions"><button id="resetViewBtn" class="secondary-btn small-btn">Reset view</button><button id="fullscreenBtn" class="secondary-btn small-btn">⛶ Fullscreen</button><span id="treeHint">All levels visible</span></div></div>
           <div id="treeViewport" class="tree-viewport">
             <div class="tree-legend" aria-label="Link color filter">
               <span class="legend-title">Hover to filter</span>
@@ -81,15 +79,17 @@
               <span class="legend-filter" data-rmt="1" tabindex="0"><i class="dot orange"></i>1</span>
               <span class="legend-filter" data-rmt="2" tabindex="0"><i class="dot green"></i>2</span>
               <span class="legend-filter" data-rmt="3" tabindex="0"><i class="dot purple"></i>3</span>
-              <span><i class="line black"></i>Base tree</span>
+              <span class="legend-filter" data-rmt="base" tabindex="0"><i class="line black"></i>Base tree</span>
               <span><i class="ring"></i>Self-loop</span>
             </div>
             <svg id="treeSvg" xmlns="http://www.w3.org/2000/svg"><g id="treeScene"></g></svg>
+            <input id="panXSlider" class="pan-slider pan-slider-x" type="range" min="0" max="1000" value="500" aria-label="Pan tree horizontally" />
+            <input id="panYSlider" class="pan-slider pan-slider-y" type="range" min="0" max="1000" value="500" aria-label="Pan tree vertically" />
           </div>
         </div>
 
         <aside class="analysis-card inner-card">
-          <div class="tabs"><button class="tab active" data-tab="analysisPanel">Analysis</button><button class="tab" data-tab="stdPanel">STD Graph</button><button class="tab" data-tab="helpPanel">Node details</button></div>
+          <div class="tabs"><button class="tab active" data-tab="analysisPanel">Analysis</button><button class="tab" data-tab="stdPanel">CTD</button><button class="tab" data-tab="helpPanel">Node details</button></div>
           <section id="analysisPanel" class="tab-panel active"><pre id="analysisOutput">Enter the rules and press Generate.</pre></section>
           <section id="stdPanel" class="tab-panel"><svg id="stdSvg" viewBox="0 0 600 520"></svg></section>
           <section id="helpPanel" class="tab-panel"><div id="nodeDetails" class="node-details"><p>Hover or click a node to inspect it.</p></div></section>

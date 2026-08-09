@@ -1,4 +1,4 @@
-# 🌳 Reachability Tree Explorer
+# 🌳 Cellular Automata Reachability Tree Analyzer
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -21,9 +21,9 @@ Designed and developed by **Snehali Dey**.
 
 # 📖 Overview
 
-Reachability Tree Explorer is a browser-based implementation of a Cellular Automata visualization tool developed for research and educational purposes.
+Cellular Automata Reachability Tree Analyzer is a browser-based visualization and analysis tool developed for Cellular Automata research and educational use.
 
-The application allows users to analyze one-dimensional, two-state, three-neighborhood Cellular Automata by generating interactive Reachability Trees, State Transition Diagrams, RMT ownership visualization, self-loop analysis, and cycle signatures.
+The application allows users to analyze one-dimensional, two-state, three-neighborhood Cellular Automata by generating interactive Reachability Trees, State Transition Diagrams, RMT tables and ownership visualization, self-loop analysis, forward/backward links, reversibility information, and cycle signatures. Links can be inspected directly by hovering over them to view the corresponding RMT and node/state transition details.
 
 Unlike the traditional Java implementation, this version runs entirely inside a web browser without requiring any installation.
 
@@ -38,10 +38,16 @@ Unlike the traditional Java implementation, this version runs entirely inside a 
 - 🎨 Color-coded RMT ownership
 - ⚖️ Rule comparison utility
 - 🔍 Node search & inspection
-- 🔎 Zoom and Pan support
+- 🔎 Zoom, drag-to-pan, and horizontal/vertical pan sliders
+- 🖱️ Interactive link hover with RMT, node/state, and link-direction details
+- ✨ Link highlighting while hovering
+- 🎨 Floating RMT legend with hover-based link filtering
+- 🖥️ Fullscreen reachability-tree view
 - 🎬 Animated tree generation
 - 🌙 Dark & Light themes
-- 🖼️ Export diagrams as PNG, JPEG, SVG and PDF
+- 📱 Responsive desktop and mobile interface
+- 🖼️ Export diagrams as PNG, JPEG, SVG and Print/PDF
+- 🧪 Research information panel with rules, cell count, reversibility, states, and cycle signature
 - 💻 Fully browser-based implementation
 
 ---
@@ -76,20 +82,33 @@ Unlike the traditional Java implementation, this version runs entirely inside a 
 
 - Interactive Reachability Tree visualization
 - State Transition Diagram (STD)
+- RMT Table generation
 - Cycle Detection
 - Cycle Signature Generation
-- RMT Analysis
-- Self-loop Detection
+- Reversibility Analysis
+- RMT Analysis and color-coded ownership
+- Self-replicating RMT / self-loop visualization
 - Forward Link Visualization
 - Backward Link Visualization
-- Rule Comparison
+- Link-hover popup showing RMT and node/state transition details
+- Temporary link highlighting during hover
+- Rule Set Comparison
 - Interactive Node Inspection
-- Zoom & Pan
-- Search Nodes
+- Node Search
+- Level visibility control
 - Level-wise Tree Animation
-- Responsive User Interface
-- Floating Interactive Legend
+- Mouse-wheel Zoom
+- Drag-to-Pan
+- Horizontal and Vertical Pan Sliders
+- Reset View control
+- Fullscreen Tree View
+- Floating Interactive RMT Legend
+- Hover-to-filter RMT links
+- Research Information Panel
+- Interactive link details on hover
+- Reversibility status
 - Dark / Light Theme
+- Responsive Desktop and Mobile Interface
 - Export as PNG
 - Export as JPEG
 - Export as SVG
@@ -189,6 +208,8 @@ The application generates
 - Cycle Detection
 - Cycle Signature
 - Research Information Panel
+- Interactive link details on hover
+- Reversibility status
 
 ---
 
